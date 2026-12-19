@@ -1,0 +1,8 @@
+# Local-only files (never push to GitHub)
+index.html
+public/
+server.js
+seed-data/
+db.json
+SETUP_GUIDE.md
+MOCKAPI_SETUP_GUIDE.md

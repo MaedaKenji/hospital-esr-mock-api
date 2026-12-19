@@ -1,0 +1,98 @@
+[
+  {
+    "id": "1",
+    "code": "OBT-0014",
+    "name": "Amoxicillin 500mg Kaplet",
+    "stock": 120,
+    "minStock": 300,
+    "unit": "Strip"
+  },
+  {
+    "id": "2",
+    "code": "OBT-0029",
+    "name": "Paracetamol 500mg Tablet",
+    "stock": 180,
+    "minStock": 500,
+    "unit": "Strip"
+  },
+  {
+    "id": "3",
+    "code": "OBT-0042",
+    "name": "Ceftriaxone 1g Injeksi",
+    "stock": 24,
+    "minStock": 100,
+    "unit": "Vial"
+  },
+  {
+    "id": "4",
+    "code": "OBT-0058",
+    "name": "NaCl 0.9% Infus 500ml",
+    "stock": 65,
+    "minStock": 250,
+    "unit": "Botol"
+  },
+  {
+    "id": "5",
+    "code": "OBT-0071",
+    "name": "Ringer Lactate Infus 500ml",
+    "stock": 52,
+    "minStock": 200,
+    "unit": "Botol"
+  },
+  {
+    "id": "6",
+    "code": "OBT-0083",
+    "name": "Omeprazole 40mg Injeksi",
+    "stock": 18,
+    "minStock": 80,
+    "unit": "Vial"
+  },
+  {
+    "id": "7",
+    "code": "OBT-0096",
+    "name": "Amlodipine 10mg Tablet",
+    "stock": 95,
+    "minStock": 250,
+    "unit": "Strip"
+  },
+  {
+    "id": "8",
+    "code": "OBT-0104",
+    "name": "Metformin 500mg Tablet",
+    "stock": 110,
+    "minStock": 300,
+    "unit": "Strip"
+  },
+  {
+    "id": "9",
+    "code": "OBT-0118",
+    "name": "Insulin Glargine 100 IU/ml Pen",
+    "stock": 9,
+    "minStock": 40,
+    "unit": "Pen"
+  },
+  {
+    "id": "10",
+    "code": "OBT-0132",
+    "name": "Salbutamol 2.5mg Nebules",
+    "stock": 30,
+    "minStock": 120,
+    "unit": "Ampul"
+  },
+  {
+    "id": "11",
+    "code": "OBT-0147",
+    "name": "Ketorolac 30mg/ml Injeksi",
+    "stock": 28,
+    "minStock": 100,
+    "unit": "Ampul"
+  },
+  {
+    "id": "12",
+    "code": "OBT-0165",
+    "name": "Ondansetron 4mg/2ml Injeksi",
+    "stock": 15,
+    "minStock": 90,
+    "unit": "Ampul"
+  }
+]

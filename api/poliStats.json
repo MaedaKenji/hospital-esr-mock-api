@@ -1,0 +1,50 @@
+[
+  {
+    "id": "1",
+    "name": "Poli Penyakit Dalam",
+    "visits": 214,
+    "avgWaitMinutes": 38
+  },
+  {
+    "id": "2",
+    "name": "Poli Anak",
+    "visits": 168,
+    "avgWaitMinutes": 24
+  },
+  {
+    "id": "3",
+    "name": "Poli Bedah Umum",
+    "visits": 112,
+    "avgWaitMinutes": 31
+  },
+  {
+    "id": "4",
+    "name": "Poli Kandungan & Kebidanan",
+    "visits": 134,
+    "avgWaitMinutes": 29
+  },
+  {
+    "id": "5",
+    "name": "Poli Saraf",
+    "visits": 96,
+    "avgWaitMinutes": 42
+  },
+  {
+    "id": "6",
+    "name": "Poli Jantung & Pembuluh Darah",
+    "visits": 88,
+    "avgWaitMinutes": 45
+  },
+  {
+    "id": "7",
+    "name": "Poli Mata",
+    "visits": 64,
+    "avgWaitMinutes": 22
+  },
+  {
+    "id": "8",
+    "name": "Poli THT-KL",
+    "visits": 42,
+    "avgWaitMinutes": 19
+  }
+]

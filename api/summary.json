@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-19",
+  "totalVisits": 1248,
+  "borPercentage": 78.4,
+  "alosDays": 4.2,
+  "totalPrescriptions": 964,
+  "revenueEstimate": 487500000,
+  "payerSplit": {
+    "bpjs": 72,
+    "umum": 16,
+    "asuransi": 12
+  }
+}

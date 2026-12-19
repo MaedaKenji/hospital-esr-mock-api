@@ -1,0 +1,264 @@
+{
+  "info": {
+    "_postman_id": "a7c9e312-4b18-4d6e-9f2a-81c4e9b2d303",
+    "name": "Hospital ESR Dashboard API (Take-Home Test FE)",
+    "description": "Postman Collection resmi untuk Take-Home Test Frontend Developer — Dashboard Executive Summary Report (ESR) Rumah Sakit.\n\n### Cara Penggunaan (untuk Kandidat):\n1. Import file `.json` ini ke Postman.\n2. Variabel `{{base_url}}` sudah mengarah ke API online (GitHub Pages JSON API, CORS aktif). Anda **tidak perlu install backend apapun** — langsung tembak endpoint dari aplikasi Frontend Anda.\n3. Untuk fitur search, filter satuan, sorting, dan pagination pada tabel `lowStockMedicines`, silakan implementasikan di sisi Frontend (client-side) dari data array yang dikembalikan endpoint.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://maedakenji.github.io/hospital-esr-mock-api/api",
+      "type": "string",
+      "description": "Base URL API online (GitHub Pages JSON API, CORS enabled)."
+    }
+  ],
+  "item": [
+    {
+      "name": "1. KPI Summary",
+      "item": [
+        {
+          "name": "Get KPI Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/summary.json",
+              "host": ["{{base_url}}"],
+              "path": ["summary.json"]
+            },
+            "description": "Mengambil ringkasan KPI utama rumah sakit hari ini: total kunjungan, BOR (%), ALOS (hari), total resep, estimasi pendapatan (IDR), dan persentase payer split (BPJS, Umum, Asuransi)."
+          },
+          "response": [
+            {
+              "name": "200 OK — KPI Summary",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/summary.json",
+                  "host": ["{{base_url}}"],
+                  "path": ["summary.json"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                { "key": "Content-Type", "value": "application/json" }
+              ],
+              "body": "{\n  \"date\": \"2026-12-19\",\n  \"totalVisits\": 1248,\n  \"borPercentage\": 78.4,\n  \"alosDays\": 4.2,\n  \"totalPrescriptions\": 964,\n  \"revenueEstimate\": 487500000,\n  \"payerSplit\": {\n    \"bpjs\": 72,\n    \"umum\": 16,\n    \"asuransi\": 12\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Tren Kunjungan (Rajal / IGD / Ranap)",
+      "item": [
+        {
+          "name": "Get Rajal Trends",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rajalTrends.json",
+              "host": ["{{base_url}}"],
+              "path": ["rajalTrends.json"]
+            },
+            "description": "Mengambil data tren kunjungan harian Rawat Jalan (`rajal`), IGD (`igd`), dan Rawat Inap (`ranap`) selama 10 hari terakhir. Ambil 7 hari terakhir untuk ditampilkan pada chart."
+          },
+          "response": [
+            {
+              "name": "200 OK — Rajal Trends",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/rajalTrends.json",
+                  "host": ["{{base_url}}"],
+                  "path": ["rajalTrends.json"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                { "key": "Content-Type", "value": "application/json" }
+              ],
+              "body": "[\n  { \"id\": \"4\", \"date\": \"2026-12-13\", \"rajal\": 320, \"igd\": 146, \"ranap\": 182 },\n  { \"id\": \"5\", \"date\": \"2026-12-14\", \"rajal\": 842, \"igd\": 119, \"ranap\": 195 },\n  { \"id\": \"6\", \"date\": \"2026-12-15\", \"rajal\": 878, \"igd\": 128, \"ranap\": 201 },\n  { \"id\": \"7\", \"date\": \"2026-12-16\", \"rajal\": 834, \"igd\": 115, \"ranap\": 198 },\n  { \"id\": \"8\", \"date\": \"2026-12-17\", \"rajal\": 910, \"igd\": 131, \"ranap\": 206 },\n  { \"id\": \"9\", \"date\": \"2026-12-18\", \"rajal\": 865, \"igd\": 122, \"ranap\": 204 },\n  { \"id\": \"10\", \"date\": \"2026-12-19\", \"rajal\": 918, \"igd\": 126, \"ranap\": 204 }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Statistik Poliklinik",
+      "item": [
+        {
+          "name": "Get Poli Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/poliStats.json",
+              "host": ["{{base_url}}"],
+              "path": ["poliStats.json"]
+            },
+            "description": "Mengambil statistik jumlah kunjungan (`visits`) dan rata-rata waktu tunggu (`avgWaitMinutes`) per poliklinik."
+          },
+          "response": [
+            {
+              "name": "200 OK — Poli Stats",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/poliStats.json",
+                  "host": ["{{base_url}}"],
+                  "path": ["poliStats.json"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                { "key": "Content-Type", "value": "application/json" }
+              ],
+              "body": "[\n  { \"id\": \"1\", \"name\": \"Poli Penyakit Dalam\", \"visits\": 214, \"avgWaitMinutes\": 38 },\n  { \"id\": \"2\", \"name\": \"Poli Anak\", \"visits\": 168, \"avgWaitMinutes\": 24 },\n  { \"id\": \"3\", \"name\": \"Poli Bedah Umum\", \"visits\": 112, \"avgWaitMinutes\": 31 },\n  { \"id\": \"4\", \"name\": \"Poli Kandungan & Kebidanan\", \"visits\": 134, \"avgWaitMinutes\": 29 },\n  { \"id\": \"5\", \"name\": \"Poli Saraf\", \"visits\": 96, \"avgWaitMinutes\": 42 }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Ketersediaan Tempat Tidur Rawat Inap",
+      "item": [
+        {
+          "name": "Get Ranap Beds",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/ranapBeds.json",
+              "host": ["{{base_url}}"],
+              "path": ["ranapBeds.json"]
+            },
+            "description": "Mengambil kapasitas total (`total`) dan terisi (`occupied`) tempat tidur Rawat Inap per kelas perawatan (VVIP, VIP, Kelas 1, Kelas 2, Kelas 3, ICU)."
+          },
+          "response": [
+            {
+              "name": "200 OK — Ranap Beds",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/ranapBeds.json",
+                  "host": ["{{base_url}}"],
+                  "path": ["ranapBeds.json"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                { "key": "Content-Type", "value": "application/json" }
+              ],
+              "body": "[\n  { \"id\": \"1\", \"class\": \"VVIP\", \"total\": 10, \"occupied\": 7 },\n  { \"id\": \"2\", \"class\": \"VIP\", \"total\": 24, \"occupied\": 19 },\n  { \"id\": \"3\", \"class\": \"Kelas 1\", \"total\": 48, \"occupied\": 39 },\n  { \"id\": \"4\", \"class\": \"Kelas 2\", \"total\": 64, \"occupied\": 51 },\n  { \"id\": \"5\", \"class\": \"Kelas 3\", \"total\": 96, \"occupied\": 74 },\n  { \"id\": \"6\", \"class\": \"ICU\", \"total\": 18, \"occupied\": 14 }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Ringkasan Apotek / Farmasi",
+      "item": [
+        {
+          "name": "Get Pharmacy Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pharmacySummary.json",
+              "host": ["{{base_url}}"],
+              "path": ["pharmacySummary.json"]
+            },
+            "description": "Mengambil ringkasan pelayanan resep Apotek: jumlah resep selesai (`completed`), masih antre (`pending`), dan rata-rata waktu layanan (`avgServiceMinutes`)."
+          },
+          "response": [
+            {
+              "name": "200 OK — Pharmacy Summary",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/pharmacySummary.json",
+                  "host": ["{{base_url}}"],
+                  "path": ["pharmacySummary.json"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                { "key": "Content-Type", "value": "application/json" }
+              ],
+              "body": "{\n  \"completed\": 882,\n  \"pending\": 82,\n  \"avgServiceMinutes\": 18.5\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Obat Stok Menipis",
+      "item": [
+        {
+          "name": "Get Low Stock Medicines",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/lowStockMedicines.json",
+              "host": ["{{base_url}}"],
+              "path": ["lowStockMedicines.json"]
+            },
+            "description": "Mengambil daftar 12 obat dengan stok menipis (`stock < minStock`). Kandidat diharapkan membuat tabel interaktif dengan fitur search (kode/nama obat), filter satuan (`unit`), sorting stok, dan pagination."
+          },
+          "response": [
+            {
+              "name": "200 OK — Low Stock Medicines",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/lowStockMedicines.json",
+                  "host": ["{{base_url}}"],
+                  "path": ["lowStockMedicines.json"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                { "key": "Content-Type", "value": "application/json" }
+              ],
+              "body": "[\n  { \"id\": \"1\", \"code\": \"OBT-0014\", \"name\": \"Amoxicillin 500mg Kaplet\", \"stock\": 120, \"minStock\": 300, \"unit\": \"Strip\" },\n  { \"id\": \"3\", \"code\": \"OBT-0042\", \"name\": \"Ceftriaxone 1g Injeksi\", \"stock\": 24, \"minStock\": 100, \"unit\": \"Vial\" },\n  { \"id\": \"9\", \"code\": \"OBT-0118\", \"name\": \"Insulin Glargine 100 IU/ml Pen\", \"stock\": 9, \"minStock\": 40, \"unit\": \"Pen\" }\n]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
